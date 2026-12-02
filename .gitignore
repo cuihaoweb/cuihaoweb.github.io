@@ -1,0 +1,4 @@
+# 验证产物与本地杂项
+.verify/
+.DS_Store
+*.log

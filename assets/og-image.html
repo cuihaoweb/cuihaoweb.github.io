@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>og-image · 崔浩个人主页分享卡片（源文件，用无头 Chrome 截图生成 assets/og-image.png）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #fff;
+    background: #14102b;
+  }
+  .bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 620px at 90% -12%, rgba(124, 108, 255, 0.5), transparent 62%),
+      radial-gradient(720px 520px at -8% 112%, rgba(186, 132, 255, 0.32), transparent 62%),
+      linear-gradient(135deg, #161130 0%, #211a52 55%, #33247c 100%);
+  }
+  .ring {
+    position: absolute; right: -120px; top: -110px;
+    width: 560px; height: 560px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .ring-inner {
+    position: absolute; right: 40px; top: 130px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(158, 143, 255, 0.30), rgba(158, 143, 255, 0.06) 70%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mono {
+    position: absolute; right: 92px; top: 168px;
+    font-size: 220px; font-weight: 800; line-height: 1;
+    color: rgba(255, 255, 255, 0.16);
+    text-shadow: 0 0 80px rgba(148, 136, 255, 0.6);
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    height: 100%;
+    padding: 60px 72px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .chip {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    font-size: 18px; letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  h1 {
+    font-size: 104px; font-weight: 800; line-height: 1.05;
+    letter-spacing: 2px;
+  }
+  .role {
+    margin-top: 10px;
+    font-size: 34px; font-weight: 600;
+    color: #c3b9ff;
+  }
+  .tag {
+    margin-top: 18px;
+    font-size: 22px; line-height: 1.65;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .stats { display: flex; gap: 72px; }
+  .stats b {
+    display: block;
+    font-size: 42px; font-weight: 800; line-height: 1.15;
+    color: #d6cfff;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats span { display: block; margin-top: 2px; font-size: 17px; color: rgba(255, 255, 255, 0.55); }
+</style>
+</head>
+<body>
+  <div class="bg">
+    <span class="ring"></span>
+    <span class="ring-inner"></span>
+    <span class="mono">崔</span>
+  </div>
+  <div class="wrap">
+    <div><span class="chip">个人主页 · PORTFOLIO</span></div>
+    <div>
+      <h1>崔浩</h1>
+      <p class="role">高级前端工程师 · 5 年经验</p>
+      <p class="tag">复杂 B/C 端业务与 AI 智能体对话场景前端开发<br>性能优化 · 前端工程化 · 现就职于百度·本地生活</p>
+    </div>
+    <div class="stats">
+      <div><b>85.6%</b><span>商家提问自动解决率</span></div>
+      <div><b>↓ 29%</b><span>首屏可见时间</span></div>
+      <div><b>8 个</b><span>业务方接入 BOT 框架</span></div>
+    </div>
+  </div>
+</body>
+</html>

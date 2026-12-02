@@ -1,0 +1,6 @@
+# 崔浩个人主页
+# TODO：部署后把 sitemap 地址替换为真实域名（与 index.html 中 canonical 保持一致）
+User-agent: *
+Allow: /
+
+Sitemap: https://cuihao.example.com/sitemap.xml
