@@ -47,15 +47,18 @@ jobs:
             - id: deployment
               uses: actions/deploy-pages@v4
 
+    # 与 Pages 相互独立：任一端失败不影响另一端
     server:
         needs: build
         runs-on: ubuntu-latest
+        continue-on-error: true
         steps:
             - uses: actions/download-artifact@v4
               with:
                   name: site
                   path: dist
-            # 原子替换：先同步到临时目录，再 rename，避免同步中途站点半残
+            # 服务器上没有 rsync，用 tar 经 ssh 管道传输，服务端零依赖。
+            # 原子替换：先解到 .next，再 rename，避免同步中途站点半残。
             - name: Publish to nest-server
               env:
                   SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -65,11 +68,10 @@ jobs:
                   mkdir -p ~/.ssh
                   printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
                   chmod 600 ~/.ssh/deploy_key
-                  ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new \
-                      "$SSH_USER@$SSH_HOST" 'mkdir -p /var/www/cuihao-homepage.next'
-                  rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new" \
-                      dist/ "$SSH_USER@$SSH_HOST:/var/www/cuihao-homepage.next/"
-                  ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" '
+                  SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=accept-new"
+                  $SSH "$SSH_USER@$SSH_HOST" 'rm -rf /var/www/cuihao-homepage.next && mkdir -p /var/www/cuihao-homepage.next'
+                  tar -C dist -czf - . | $SSH "$SSH_USER@$SSH_HOST" 'tar -xz -C /var/www/cuihao-homepage.next'
+                  $SSH "$SSH_USER@$SSH_HOST" '
                       if [ -d /var/www/cuihao-homepage ]; then
                           mv /var/www/cuihao-homepage /var/www/cuihao-homepage.prev
                       fi
