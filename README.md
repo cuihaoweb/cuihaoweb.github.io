@@ -11,7 +11,20 @@ npm run build      # 构建静态产物到 dist/
 npm run preview    # 预览 dist/ 产物
 ```
 
-`dist/` 即最终部署目录，直接拖到 Vercel / Netlify / GitHub Pages / nginx 即可。
+`dist/` 即最终部署目录。
+
+## 部署（已配置，推送到 deploy 分支自动执行）
+
+源码在 `cuihaoweb/cuihaoweb.github.io` 的 `deploy` 分支，`.github/workflows/deploy.yml` 构建一次后同时发布两处：
+
+| 目标 | 地址 | 方式 |
+|---|---|---|
+| GitHub Pages | https://cuihaoweb.github.io/ | `actions/deploy-pages` |
+| 远程服务器 | https://cuihao.codesapp.net/ | tar over ssh 到 nest-server `/var/www/cuihao-homepage`，nginx 反代 |
+
+- nginx 配置入仓：`deploy/nginx/cuihao.codesapp.net.conf`（Cloudflare Flexible 回源到 80，与 `ai.codesapp.net` 同一模式）
+- 服务器发布依赖仓库 secrets：`DEPLOY_SSH_KEY`（ed25519 私钥）、`DEPLOY_HOST`、`DEPLOY_USER`；公钥已写入 nest-server `authorized_keys`
+- 两端相互独立：服务器发布失败不阻塞 Pages（`continue-on-error`）
 
 ## 目录结构
 

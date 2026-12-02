@@ -5,7 +5,7 @@ name: Deploy
 #   2. nest-server（nginx 静态目录，由 cuihao.codesapp.net 反代）
 on:
     push:
-        branches: [main]
+        branches: [deploy]
     workflow_dispatch:
 
 permissions:
