@@ -1,0 +1,26 @@
+---
+/**
+ * 站点首页：各区块按导航顺序组装。
+ * 内容全部来自 src/data/*，改文案/加条目只动数据文件。
+ */
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Skills from '../components/Skills.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import PersonalProjects from '../components/PersonalProjects.astro';
+import Education from '../components/Education.astro';
+import Resume from '../components/Resume.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout>
+    <Hero />
+    <Skills />
+    <Experience />
+    <Projects />
+    <PersonalProjects />
+    <Education />
+    <Resume />
+    <Contact />
+</Layout>

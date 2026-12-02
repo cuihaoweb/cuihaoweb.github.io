@@ -1,0 +1,59 @@
+---
+/**
+ * Hero 首屏：徽章、姓名、定位、简介、信息 chip、行动按钮、关键数据。
+ */
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+import { personalProjects } from '../data/personalProjects';
+
+const { hero } = profile;
+
+/* 个人项目：线上入口按钮 + 关键数据卡（插到 Hero 第一位） */
+const onlineAction = personalProjects.items.find((p) => p.online)?.online;
+const featuredStats = personalProjects.items.map((p) => p.featured).filter((s) => Boolean(s));
+const stats = [...featuredStats, ...hero.stats];
+---
+
+<section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+    </div>
+    <div class="container hero-inner">
+        <p class="hero-badge reveal">{hero.badge}</p>
+        <h1 class="hero-title reveal">{hero.name}<span class="hero-title-dot">.</span></h1>
+        <p class="hero-role reveal">{hero.role}</p>
+        <p class="hero-tagline reveal" set:html={hero.tagline} />
+        <div class="hero-meta reveal" aria-label="基本信息">
+            {hero.chips.map((chip) => (
+                <span class="meta-chip">
+                    <Icon name={chip.icon} />
+                    {chip.text}
+                </span>
+            ))}
+        </div>
+        <div class="hero-actions reveal">
+            {onlineAction && (
+                <a class="btn btn-ghost" href={onlineAction.href} target="_blank" rel="noopener">
+                    <Icon name="external" />
+                    {onlineAction.label}
+                </a>
+            )}
+            {hero.actions.map((action) => (
+                <a class:list={['btn', action.icon === 'file-text' ? 'btn-primary' : 'btn-ghost']} href={action.href} download={action.download}>
+                    <Icon name={action.icon} />
+                    {action.label}
+                </a>
+            ))}
+        </div>
+        <dl class="hero-stats reveal" aria-label="关键数据">
+            {stats.map((stat) => (
+                <div class="stat">
+                    <dt class="stat-label">{stat.label}</dt>
+                    <dd class="stat-value">{stat.value}</dd>
+                    <dd class="stat-note">{stat.note}</dd>
+                </div>
+            ))}
+        </dl>
+    </div>
+</section>

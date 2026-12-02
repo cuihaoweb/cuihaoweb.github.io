@@ -1,0 +1,78 @@
+name: Deploy
+
+# 推到 main 后构建一次，同时发布到两处：
+#   1. GitHub Pages（用户站 https://cuihaoweb.github.io/）
+#   2. nest-server（nginx 静态目录，由 cuihao.codesapp.net 反代）
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: deploy
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npm run build
+            - uses: actions/upload-pages-artifact@v3
+              with:
+                  path: dist
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: site
+                  path: dist
+                  retention-days: 1
+
+    pages:
+        needs: build
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - id: deployment
+              uses: actions/deploy-pages@v4
+
+    server:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  name: site
+                  path: dist
+            # 原子替换：先同步到临时目录，再 rename，避免同步中途站点半残
+            - name: Publish to nest-server
+              env:
+                  SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+                  SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+                  SSH_USER: ${{ secrets.DEPLOY_USER }}
+              run: |
+                  mkdir -p ~/.ssh
+                  printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+                  chmod 600 ~/.ssh/deploy_key
+                  ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new \
+                      "$SSH_USER@$SSH_HOST" 'mkdir -p /var/www/cuihao-homepage.next'
+                  rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new" \
+                      dist/ "$SSH_USER@$SSH_HOST:/var/www/cuihao-homepage.next/"
+                  ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" '
+                      if [ -d /var/www/cuihao-homepage ]; then
+                          mv /var/www/cuihao-homepage /var/www/cuihao-homepage.prev
+                      fi
+                      mv /var/www/cuihao-homepage.next /var/www/cuihao-homepage
+                      rm -rf /var/www/cuihao-homepage.prev
+                  '

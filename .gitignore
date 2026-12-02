@@ -1,4 +1,10 @@
 # 验证产物与本地杂项
 .verify/
+.legacy-original/
 .DS_Store
 *.log
+node_modules
+
+# Astro
+dist/
+.astro/

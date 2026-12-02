@@ -1,0 +1,41 @@
+---
+/** 个人项目：线上可体验的独立产品（结构与项目经历卡片一致，额外带线上入口） */
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { personalProjects } from '../data/personalProjects';
+---
+
+<Section id="personal" eyebrow={personalProjects.eyebrow} title={personalProjects.title} desc={personalProjects.desc}>
+    <div class="project-grid">
+        {personalProjects.items.map((project) => (
+            <article class="project-card reveal">
+                <header class="project-head">
+                    <div>
+                        <h3>{project.name}</h3>
+                        <p class="project-date">{project.date}</p>
+                    </div>
+                    <span class="project-tag">{project.tag}</span>
+                </header>
+                <p class="project-intro">{project.intro}</p>
+                <dl class="project-detail">
+                    {project.details.map((detail) => (
+                        <>
+                            <dt>{detail.title}</dt>
+                            <dd set:html={detail.description} />
+                        </>
+                    ))}
+                </dl>
+                <div class="project-links">
+                    <a class="btn btn-primary" href={project.url} target="_blank" rel="noopener">
+                        <Icon name="external" />
+                        在线体验
+                    </a>
+                    <a class="btn btn-ghost" href={project.homepage} target="_blank" rel="noopener">
+                        <Icon name="home" />
+                        产品首页
+                    </a>
+                </div>
+            </article>
+        ))}
+    </div>
+</Section>

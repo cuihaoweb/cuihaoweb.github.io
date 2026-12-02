@@ -1,0 +1,37 @@
+---
+/**
+ * 简历 PDF 预览与下载。
+ * 预览逻辑在 src/scripts/main.ts：桌面端懒挂载 <object>，移动端降级卡片。
+ * PDF 地址 / 缩略图 / 下载文件名通过 data-* 传给脚本，改简历只动 src/data/resume.ts。
+ */
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { resume } from '../data/resume';
+---
+
+<Section id="resume" eyebrow={resume.eyebrow} title={resume.title} desc={resume.desc}>
+    <div class="resume-actions reveal">
+        <a class="btn btn-primary" href={resume.pdfUrl} download={resume.downloadName}>
+            <Icon name="download" />
+            下载 PDF 简历
+        </a>
+        <a class="btn btn-ghost" href={resume.pdfUrl} target="_blank" rel="noopener">
+            <Icon name="external" />
+            新窗口打开
+        </a>
+    </div>
+    <div
+        class="pdf-frame reveal"
+        id="pdf-frame"
+        data-pdf={resume.pdfUrl}
+        data-preview={resume.previewImage}
+        data-download={resume.downloadName}
+        data-pages={String(resume.pages)}
+    >
+        <noscript>
+            <p class="pdf-nojs">
+                简历共 {resume.pages} 页，<a href={resume.pdfUrl} target="_blank" rel="noopener">点击这里在线预览</a>，或使用上方按钮下载 PDF。
+            </p>
+        </noscript>
+    </div>
+</Section>

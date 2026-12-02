@@ -1,0 +1,23 @@
+---
+/** 能力概览：技能卡片网格 + 技术栈标签 */
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { skills } from '../data/skills';
+---
+
+<Section id="skills" eyebrow={skills.eyebrow} title={skills.title} desc={skills.desc}>
+    <div class="skill-grid">
+        {skills.cards.map((card) => (
+            <article class="skill-card reveal">
+                <span class="skill-icon" aria-hidden="true">
+                    <Icon name={card.icon} />
+                </span>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+            </article>
+        ))}
+    </div>
+    <ul class="tech-chips reveal" aria-label="技术栈">
+        {skills.techChips.map((chip) => <li>{chip}</li>)}
+    </ul>
+</Section>

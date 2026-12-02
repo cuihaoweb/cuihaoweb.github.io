@@ -1,0 +1,143 @@
+---
+/**
+ * 全站 Layout：SEO head（meta / OG / Twitter / JSON-LD）+ 导航 + 页脚。
+ * canonical、og:url、og:image、JSON-LD 里的 URL 全部由 astro.config.mjs 的 site 派生，
+ * 换域名只改那一处。
+ */
+import '../styles/global.css';
+import { site } from '../data/site';
+import { profile } from '../data/profile';
+
+const siteUrl = Astro.site ?? new URL('https://cuihao.example.com');
+const abs = (path: string) => new URL(path, siteUrl).href;
+
+const canonical = abs('/');
+const ogImage = abs(site.meta.ogImage);
+
+const emailItem = profile.contact.items.find((item) => item.icon === 'mail');
+const phoneItem = profile.contact.items.find((item) => item.icon === 'phone');
+const emailHref = emailItem?.href ?? 'mailto:1791083815@qq.com';
+const phoneText = phoneItem ? `+86 ${phoneItem.value}` : '+86 15029164478';
+
+/* 结构化数据：Person + ProfilePage，帮助搜索引擎理解实体信息 */
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'ProfilePage',
+            '@id': `${canonical}#webpage`,
+            url: canonical,
+            name: site.meta.title,
+            description: '崔浩的个人介绍主页：能力概览、工作经历、项目经历与简历下载。',
+            inLanguage: site.lang,
+            isPartOf: { '@id': `${canonical}#website` },
+            about: { '@id': `${canonical}#person` },
+            primaryImageOfPage: ogImage,
+        },
+        {
+            '@type': 'WebSite',
+            '@id': `${canonical}#website`,
+            url: canonical,
+            name: site.meta.ogSiteName,
+            inLanguage: site.lang,
+            publisher: { '@id': `${canonical}#person` },
+        },
+        {
+            '@type': 'Person',
+            '@id': `${canonical}#person`,
+            name: profile.brand.name,
+            givenName: '浩',
+            familyName: '崔',
+            jobTitle: site.roleShort,
+            email: emailHref,
+            telephone: phoneText,
+            url: canonical,
+            image: ogImage,
+            description:
+                '5 年经验的高级前端工程师，专注 React / Vue / TypeScript、性能优化、前端工程化与 AI 智能体对话场景前端开发。',
+            address: { '@type': 'PostalAddress', addressLocality: '北京', addressCountry: 'CN' },
+            worksFor: { '@type': 'Organization', name: '百度·本地生活' },
+            alumniOf: { '@type': 'CollegeOrUniversity', name: profile.education.school },
+            knowsAbout: profile.knowsAbout,
+        },
+    ],
+};
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={site.lang}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- ===== SEO 基础 meta ===== -->
+        <title>{site.meta.title}</title>
+        <meta name="description" content={site.meta.description} />
+        <meta name="keywords" content={site.meta.keywords} />
+        <meta name="author" content={site.name} />
+        <meta name="robots" content="index,follow" />
+        <meta name="theme-color" content="#6d5bf0" />
+        <link rel="canonical" href={canonical} />
+
+        <!-- Open Graph（微信 / QQ / 微博等分享卡片同样依赖这些字段） -->
+        <meta property="og:type" content="profile" />
+        <meta property="og:title" content={site.meta.ogTitle} />
+        <meta property="og:description" content={site.meta.ogDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(site.meta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(site.meta.ogImageHeight)} />
+        <meta property="og:locale" content="zh_CN" />
+        <meta property="og:site_name" content={site.meta.ogSiteName} />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={site.meta.ogTitle} />
+        <meta name="twitter:description" content={site.meta.ogDescription} />
+        <meta name="twitter:image" content={ogImage} />
+
+        <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+        <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+        <script is:inline>document.documentElement.classList.add('js');</script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">跳到主要内容</a>
+
+        <!-- ===== 顶部导航 ===== -->
+        <header class="site-header">
+            <nav class="nav container" aria-label="主导航">
+                <a class="nav-brand" href="#top" aria-label="回到顶部">
+                    <span class="nav-logo" aria-hidden="true">崔</span>
+                    <span class="nav-name">
+                        {profile.brand.name}<span class="nav-sub">{profile.brand.sub}</span>
+                    </span>
+                </a>
+                <ul class="nav-links">
+                    {site.nav.map((item) => (
+                        <li><a href={item.href}>{item.label}</a></li>
+                    ))}
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main">
+            <slot />
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <p>© <span id="year">{year}</span> {profile.brand.name} · {site.roleShort}</p>
+                <p class="footer-note">纯静态构建 · 无外部依赖 · 可部署于任意静态托管平台</p>
+            </div>
+        </footer>
+
+        <script>
+            import '../scripts/main.ts';
+        </script>
+    </body>
+</html>

@@ -1,0 +1,27 @@
+---
+/**
+ * 通用区块骨架：统一 eyebrow / 标题 / 描述 + container 布局。
+ * 对应样式：.section / .section-alt / .section-head / .section-eyebrow / .section-desc
+ */
+interface Props {
+    id: string;
+    eyebrow: string;
+    title: string;
+    desc?: string;
+    /** 交替背景（.section-alt），奇数区块用 */
+    alt?: boolean;
+}
+
+const { id, eyebrow, title, desc, alt = false } = Astro.props;
+---
+
+<section class:list={['section', { 'section-alt': alt }]} id={id}>
+    <div class="container">
+        <header class="section-head reveal">
+            <p class="section-eyebrow">{eyebrow}</p>
+            <h2>{title}</h2>
+            {desc && <p class="section-desc">{desc}</p>}
+        </header>
+        <slot />
+    </div>
+</section>

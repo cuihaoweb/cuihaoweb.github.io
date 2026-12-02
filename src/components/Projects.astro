@@ -1,0 +1,30 @@
+---
+/** 项目经历卡片：项目名 / 时间 / 标签 / 简介 + 分点亮点（dt / dd） */
+import Section from './Section.astro';
+import { projects } from '../data/projects';
+---
+
+<Section id="projects" eyebrow={projects.eyebrow} title={projects.title} desc={projects.desc}>
+    <div class="project-grid">
+        {projects.items.map((project) => (
+            <article class="project-card reveal">
+                <header class="project-head">
+                    <div>
+                        <h3>{project.name}</h3>
+                        <p class="project-date">{project.date}</p>
+                    </div>
+                    <span class="project-tag">{project.tag}</span>
+                </header>
+                <p class="project-intro">{project.intro}</p>
+                <dl class="project-detail">
+                    {project.details.map((detail) => (
+                        <>
+                            <dt>{detail.title}</dt>
+                            <dd set:html={detail.description} />
+                        </>
+                    ))}
+                </dl>
+            </article>
+        ))}
+    </div>
+</Section>

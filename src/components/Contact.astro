@@ -1,0 +1,28 @@
+---
+/** 联系方式：邮箱 / 电话（可点击）+ 城市（纯展示） */
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const { contact } = profile;
+---
+
+<Section id="contact" eyebrow={contact.eyebrow} title={contact.title} desc={contact.desc} alt>
+    <div class="contact-grid reveal">
+        {contact.items.map((item) =>
+            item.href ? (
+                <a class="contact-card" href={item.href}>
+                    <span class="skill-icon" aria-hidden="true"><Icon name={item.icon} /></span>
+                    <span class="contact-label">{item.label}</span>
+                    <span class="contact-value">{item.value}</span>
+                </a>
+            ) : (
+                <div class="contact-card">
+                    <span class="skill-icon" aria-hidden="true"><Icon name={item.icon} /></span>
+                    <span class="contact-label">{item.label}</span>
+                    <span class="contact-value">{item.value}</span>
+                </div>
+            ),
+        )}
+    </div>
+</Section>

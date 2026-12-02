@@ -1,0 +1,17 @@
+{
+  "name": "cuihao-homepage",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "崔浩 · 个人主页（Astro 静态站点：个人介绍 + 简历 PDF 预览下载，SEO 优化）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  }
+}

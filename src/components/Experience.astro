@@ -1,0 +1,24 @@
+---
+/** 工作经历时间线 */
+import Section from './Section.astro';
+import { experience } from '../data/experience';
+---
+
+<Section id="experience" eyebrow={experience.eyebrow} title={experience.title} desc={experience.desc} alt>
+    <ol class="timeline">
+        {experience.items.map((item) => (
+            <li class="timeline-item reveal">
+                <div class="timeline-card">
+                    <header class="timeline-head">
+                        <h3>{item.company}</h3>
+                        <p class="timeline-date"><time datetime={item.from}>{item.from.replace('-', '.')}</time>{' — '}{item.to ? <time datetime={item.to}>{item.to.replace('-', '.')}</time> : '至今'}</p>
+                    </header>
+                    <p class="timeline-role">{item.role}</p>
+                    <ul class="timeline-list">
+                        {item.points.map((point) => <li set:html={point} />)}
+                    </ul>
+                </div>
+            </li>
+        ))}
+    </ol>
+</Section>

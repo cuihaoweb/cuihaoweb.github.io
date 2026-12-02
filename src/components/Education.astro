@@ -1,0 +1,15 @@
+---
+/** 教育背景 */
+import Section from './Section.astro';
+import { profile } from '../data/profile';
+
+const { education } = profile;
+---
+
+<Section id="education" eyebrow={education.eyebrow} title={education.title} alt>
+    <article class="edu-card reveal">
+        <h3>{education.school}</h3>
+        <p class="edu-meta">{education.major}</p>
+        <p class="timeline-date"><time datetime={education.from}>{education.from.replace('-', '.')}</time>{' — '}<time datetime={education.to}>{education.to.replace('-', '.')}</time></p>
+    </article>
+</Section>
