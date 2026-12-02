@@ -10,7 +10,8 @@ export const resume = {
     pdfUrl: '/assets/resume/cuihao-senior-frontend-resume.pdf',
     /** 下载属性：保存到本地的文件名 */
     downloadName: '崔浩-高级前端工程师-简历.pdf',
-    /** 首页缩略图（懒加载封面 / 移动端降级共用） */
+    /** 首页缩略图（懒加载封面 / 移动端降级共用）；webp 优先，png 兜底 */
     previewImage: '/assets/resume/resume-preview.png',
+    previewImageWebp: '/assets/resume/resume-preview.webp',
     pages: 2,
 };

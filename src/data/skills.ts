@@ -36,13 +36,13 @@ export const skills = {
             icon: 'message-circle',
             title: 'AI 应用前端',
             description:
-                '具备复杂智能体对话场景的前端开发经验，熟悉 SSE 流式对话与断线重连，具备 Markdown 渲染、会话管理和长对话虚拟滚动经验；能处理 Agent 工具调用事件的按序渲染与思考过程展示。',
+                '具备复杂智能体对话场景的前端开发经验，熟悉 SSE 流式对话与断线重连，具备 Markdown 渲染、会话管理和长对话虚拟滚动经验；能按序渲染工具调用事件并展示思考过程。',
         },
         {
             icon: 'server',
-            title: 'Agent 编排与 RAG',
+            title: 'Agent 对话与检索体验',
             description:
-                '具备 ReAct 工具调用闭环的前后端联动经验：工具注册表与 MCP 外部工具接入、工具轮数用尽后的收尾策略；熟悉 Redis Stream 事件续传、提交与生成解耦的后台任务模型；了解向量检索的相似度下限、单篇限流与邻块扩展等结果整形方法。',
+                '具备 ReAct 工具调用的前端联动经验：按执行顺序渲染工具调用与结果、展示思考过程，工具轮数用尽时收尾为完整回答而非停在半截日志；熟悉流式事件的断线续传与重连恢复；了解检索结果的整形规则（相似度下限、单篇限流、邻块扩展）如何影响回答质量与来源标注。',
         },
         {
             icon: 'star',
@@ -60,11 +60,17 @@ export const skills = {
             description:
                 '了解 Redis 缓存应用、PostgreSQL / pgvector 基础检索流程；具备 Dockerfile / docker-compose 基础部署经验。',
         },
+        {
+            icon: 'server',
+            title: 'AI 应用后端（个人项目）',
+            description:
+                '独立实现 Spring Boot 多模块服务（web / service / dao / pojo / common 单向依赖），用 LangChain4j 编排 ReAct 工具调用，接入 MCP 外部工具；以 Redis Stream 做流式事件编号与断线续传，后台 Worker 异步生成并与 HTTP 提交解耦；在 pgvector 向量检索上做相似度下限、单篇限流与邻块扩展的结果整形。',
+        },
     ] satisfies SkillCard[],
     techChips: [
         'React', 'Vue', 'TypeScript', 'Webpack', 'Vite',
         'SSR / 预渲染', '微前端', 'SSE', '虚拟滚动', 'Node.js',
-        'BFF', 'LangChain4j', 'MCP', 'Spring Boot', 'Redis Stream',
+        'BFF', 'Redis', 'LangChain4j', 'MCP', 'Spring Boot', 'Redis Stream',
         'PostgreSQL / pgvector', 'Docker', 'Cursor / Comate',
     ],
 };
