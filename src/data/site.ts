@@ -38,7 +38,7 @@ export const site = {
         ogTitle: '崔浩 | 高级前端工程师 · 个人介绍与简历下载',
         ogDescription:
             '5 年复杂 B/C 端与 AI 智能体对话场景前端开发经验，专注性能优化与前端工程化，现就职于百度·本地生活。',
-        ogImage: '/assets/og-image.png',
+        ogImage: '/assets/og-image.jpg',
         ogImageWidth: 1200,
         ogImageHeight: 630,
         ogSiteName: '崔浩的个人主页',
