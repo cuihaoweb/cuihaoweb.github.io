@@ -112,6 +112,9 @@ a:hover { text-decoration: underline; }
     display: flex;
     align-items: center;
     gap: 10px;
+    /* 品牌名不参与压缩：否则窄屏下会被 nav 挤到逐字换行 */
+    flex-shrink: 0;
+    white-space: nowrap;
     color: var(--text);
     font-weight: 700;
     font-size: 17px;
@@ -136,6 +139,8 @@ a:hover { text-decoration: underline; }
     display: flex;
     align-items: center;
     gap: 4px;
+    /* 允许自身收缩，窄屏时由内部横向滚动消化溢出，不撑破页面 */
+    min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -147,6 +152,7 @@ a:hover { text-decoration: underline; }
     color: var(--text-muted);
     font-size: 15px;
     font-weight: 500;
+    white-space: nowrap;
     transition: color 0.2s, background 0.2s;
 }
 .nav-links a:hover { color: var(--text); text-decoration: none; background: var(--accent-soft); }
@@ -628,7 +634,9 @@ a:hover { text-decoration: underline; }
     stroke-linejoin: round;
 }
 
-/* 移动端降级卡片（JS 注入） */
+/* 移动端降级卡片（桌面端模板里以 hidden 常驻，由脚本判定后显示；
+   注意 display:flex 会盖掉 UA 的 [hidden]，必须显式声明） */
+.pdf-fallback[hidden] { display: none; }
 .pdf-fallback {
     display: flex;
     flex-direction: column;
@@ -714,7 +722,22 @@ a:hover { text-decoration: underline; }
 @media (max-width: 640px) {
     .container { width: min(1120px, 100% - 32px); }
     .nav-sub { display: none; }
-    .nav-links a { padding: 8px 10px; font-size: 14px; }
+    .nav { gap: 10px; }
+    .nav-logo { width: 30px; height: 30px; border-radius: 9px; font-size: 15px; }
+    /* 导航项放不下时横向滑动，而不是挤压品牌名或撑破视口 */
+    .nav-links {
+        gap: 2px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-right: 14px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        /* 右侧渐隐提示还有更多；渐隐区落在 padding 上，不溢出时不会淡化文字 */
+        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { padding: 8px 6px; font-size: 14px; }
     .hero-stats {
         grid-auto-flow: row;
         grid-auto-columns: auto;

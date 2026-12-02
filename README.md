@@ -53,8 +53,9 @@ cuihao-homepage/
 │   │   ├── index.astro     # 首页：按顺序组装各区块
 │   │   ├── 404.astro       # 404 页
 │   │   └── robots.txt.ts   # robots.txt（构建期生成，sitemap 地址跟随 site）
-│   ├── scripts/main.ts     # 滚动动效 / 导航高亮 / 锚点滚动 / PDF 惰性挂载
 │   └── styles/global.css   # 全部样式（响应式 + 暗色模式 + reduced-motion）
+│                           # 交互脚本写在组件里：Layout.astro 管滚动动效 / 导航高亮 / 锚点滚动，
+│                           # Resume.astro 管 PDF 惰性挂载
 └── .legacy-original/       # 迁移前的纯手写版本，仅作比对保留，可随时删除
 ```
 

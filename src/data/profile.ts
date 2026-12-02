@@ -49,7 +49,7 @@ export const profile = {
         role: '高级前端工程师',
         /** tagline 支持 <em> 强调标记，由 set:html 渲染 */
         tagline:
-            '5 年复杂 B/C 端业务与 AI 智能体对话场景的前端开发经验，专注<em>性能优化</em>与<em>工程化建设</em>，现就职于百度·本地生活。',
+            '5 年前端经验，百度背景。专注 <em>AI 智能体对话</em>、复杂 B/C 端<em>性能优化</em>与前端工程化，独立上线 AI 知识库问答产品。',
         chips: [
             { icon: 'map-pin', text: '现居北京' },
             { icon: 'briefcase', text: '5 年工作经验' },
@@ -67,9 +67,9 @@ export const profile = {
         ] satisfies HeroAction[],
         stats: [
             { label: '工作经验', value: '5 年+', note: '复杂 B/C 端与 AI' },
-            { label: '自动解决率', value: '85.6%', note: '商家提问' },
+            { label: '组件级发布', value: '1000+', note: '多团队并行 · 一键回滚' },
             { label: '首屏优化', value: '↓ 29%', note: '2.8s → 2.0s' },
-            { label: '业务方接入', value: '8 个', note: '通用 BOT 框架' },
+            { label: 'AI 应用前端', value: '全链路', note: 'SSE 流式 · 虚拟滚动' },
         ] satisfies HeroStat[],
     },
 

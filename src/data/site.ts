@@ -32,12 +32,12 @@ export const site = {
     meta: {
         title: '崔浩 | 高级前端工程师 · 5年经验 · 个人介绍与简历下载',
         description:
-            '崔浩，高级前端工程师，5 年经验，现居北京，就职于百度·本地生活。专注 React / Vue / TypeScript 技术栈、性能优化、前端工程化与 AI 智能体对话场景前端开发。在线预览或下载个人简历 PDF。',
+            '崔浩，高级前端工程师，5 年前端经验，百度背景，现居北京。专注 AI 智能体对话、复杂 B/C 端性能优化与前端工程化，独立上线 AI 知识库问答产品。在线预览或下载个人简历 PDF。',
         keywords:
             '崔浩,高级前端工程师,前端工程师,个人主页,简历,React,Vue,TypeScript,性能优化,前端工程化,AI应用前端,Node.js,百度',
         ogTitle: '崔浩 | 高级前端工程师 · 个人介绍与简历下载',
         ogDescription:
-            '5 年复杂 B/C 端与 AI 智能体对话场景前端开发经验，专注性能优化与前端工程化，现就职于百度·本地生活。',
+            '5 年前端经验，百度背景。专注 AI 智能体对话、复杂 B/C 端性能优化与前端工程化，独立上线 AI 知识库问答产品。',
         ogImage: '/assets/og-image.jpg',
         ogImageWidth: 1200,
         ogImageHeight: 630,

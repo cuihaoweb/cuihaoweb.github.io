@@ -21,7 +21,7 @@ export interface PersonalProject {
 export const personalProjects = {
     eyebrow: '个人项目',
     title: '独立开发的产品',
-    desc: '不止于业务交付：从 0 到 1 设计、开发并上线的 AI 应用，线上可体验。',
+    desc: '不止于业务交付：主业前端，后端是独立跑通 AI 应用全链路的学习项目——从 0 到 1 设计、开发并上线的 AI 问答产品，线上可体验。',
     items: [
         {
             name: '智能助手 · AI 知识库问答',
@@ -30,7 +30,7 @@ export const personalProjects = {
             homepage: 'https://ai.codesapp.net',
             url: 'https://ai.codesapp.net/bot',
             intro:
-                '独立设计并上线的 AI 问答产品：后端由 Spring Boot + LangChain4j 实现 Agent 编排与检索增强，前端 React 负责流式对话与知识库管理；回答附来源、检索不到不编造，支持相对时间理解与按需联网检索，覆盖「查制度 / 查时效 / 整理文档」等日常场景。',
+                '独立设计并上线的 AI 问答产品：前端 React 负责流式对话与知识库管理；后端选 Java / Spring Boot 而非 Node.js，是为系统学习企业级多模块架构，用 LangChain4j 实现 Agent 编排与检索增强；回答附来源、检索不到不编造，支持相对时间理解与按需联网检索，覆盖「查制度 / 查时效 / 整理文档」等日常场景。',
             details: [
                 {
                     title: '全栈独立开发',

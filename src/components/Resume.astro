@@ -1,38 +1,122 @@
 ---
 /**
  * 简历 PDF 预览与下载。
- * 预览逻辑在 src/scripts/main.ts：桌面端懒挂载 <object>，移动端降级卡片。
- * PDF 地址 / 缩略图 / 下载文件名通过 data-* 传给脚本，改简历只动 src/data/resume.ts。
+ * 封面与移动端降级卡片都是真实 HTML，组件底部的 <script> 只负责两件事：
+ * 判断是否移动端、桌面端何时把封面替换成内嵌 <object>。
+ * 改简历只动 src/data/resume.ts。
  */
 import Section from './Section.astro';
 import Icon from './Icon.astro';
 import { resume } from '../data/resume';
+
+const { pdfUrl, downloadName, previewImage, previewImageWebp, pages } = resume;
 ---
 
 <Section id="resume" eyebrow={resume.eyebrow} title={resume.title} desc={resume.desc}>
     <div class="resume-actions reveal">
-        <a class="btn btn-primary" href={resume.pdfUrl} download={resume.downloadName}>
+        <a class="btn btn-primary" href={pdfUrl} download={downloadName}>
             <Icon name="download" />
             下载 PDF 简历
         </a>
-        <a class="btn btn-ghost" href={resume.pdfUrl} target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href={pdfUrl} target="_blank" rel="noopener">
             <Icon name="external" />
             新窗口打开
         </a>
     </div>
-    <div
-        class="pdf-frame reveal"
-        id="pdf-frame"
-        data-pdf={resume.pdfUrl}
-        data-preview={resume.previewImage}
-        data-preview-webp={resume.previewImageWebp}
-        data-download={resume.downloadName}
-        data-pages={String(resume.pages)}
-    >
+    <div class="pdf-frame reveal" id="pdf-frame">
         <noscript>
             <p class="pdf-nojs">
-                简历共 {resume.pages} 页，<a href={resume.pdfUrl} target="_blank" rel="noopener">点击这里在线预览</a>，或使用上方按钮下载 PDF。
+                简历共 {pages} 页，<a href={pdfUrl} target="_blank" rel="noopener">点击这里在线预览</a>，或使用上方按钮下载 PDF。
             </p>
         </noscript>
+
+        {/* 移动端降级卡片：iOS / Android 浏览器普遍不支持内嵌 PDF，默认隐藏，脚本判定后显示 */}
+        <div class="pdf-fallback" hidden>
+            <picture>
+                <source type="image/webp" srcset={previewImageWebp} />
+                <img src={previewImage} alt="崔浩简历 PDF 首页缩略图" loading="lazy" />
+            </picture>
+            <p>移动端浏览器暂不支持内嵌 PDF 预览，可打开新窗口查看或直接下载。</p>
+            <div class="pdf-fallback-actions">
+                <a class="btn btn-primary" href={pdfUrl} target="_blank" rel="noopener">打开预览</a>
+                <a class="btn btn-ghost" href={pdfUrl} download={downloadName}>下载 PDF</a>
+            </div>
+        </div>
+
+        {/* 桌面端封面：只放缩略图，滚动到附近或点击后才挂载真实 PDF（670KB） */}
+        <button class="pdf-cover" type="button" aria-label={`在线预览崔浩简历 PDF（共 ${pages} 页）`}>
+            <picture>
+                <source type="image/webp" srcset={previewImageWebp} />
+                <img src={previewImage} alt="" width="848" height="1200" loading="lazy" />
+            </picture>
+            <span class="pdf-cover-overlay">
+                <span class="pdf-cover-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span class="pdf-cover-text">点击在线预览简历 · 共 {pages} 页</span>
+            </span>
+        </button>
     </div>
 </Section>
+
+<script define:vars={{ pdfUrl }}>
+    const frame = document.getElementById('pdf-frame');
+    const cover = frame?.querySelector('.pdf-cover');
+    const fallback = frame?.querySelector('.pdf-fallback');
+    if (!frame || !cover || !fallback) {
+        // 模板结构变了就直接暴露，而不是静默不挂载
+        throw new Error('[Resume] 找不到 PDF 预览容器');
+    }
+
+    const isMobile = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent);
+
+    if (isMobile) {
+        cover.remove();
+        fallback.hidden = false;
+        /* 缩略图缺失时隐藏，避免裂图 */
+        fallback.querySelector('img')?.addEventListener('error', (event) => {
+            const picture = event.target.parentElement;
+            if (picture) picture.style.display = 'none';
+        });
+    } else {
+        fallback.remove();
+
+        let mounted = false;
+        const mountPdf = () => {
+            if (mounted) return;
+            mounted = true;
+            const embed = document.createElement('object');
+            embed.type = 'application/pdf';
+            embed.data = pdfUrl + '#view=FitH';
+            embed.setAttribute('aria-label', '崔浩简历 PDF 预览');
+            const hint = document.createElement('p');
+            hint.className = 'pdf-cover-text';
+            hint.append('你的浏览器不支持内嵌 PDF 预览，');
+            const link = document.createElement('a');
+            link.href = pdfUrl;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = '点此打开简历';
+            hint.append(link, '，或使用上方按钮下载。');
+            embed.appendChild(hint);
+            frame.appendChild(embed);
+            cover.remove();
+        };
+
+        cover.addEventListener('click', mountPdf);
+        /* Hero 的「在线预览简历」跳到这里时，滚动到位就直接挂载，不必再点一次 */
+        document.querySelector('a.btn-primary[href="#resume"]')?.addEventListener('click', mountPdf);
+        if ('IntersectionObserver' in window) {
+            const pdfObserver = new IntersectionObserver(
+                (entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        mountPdf();
+                        pdfObserver.disconnect();
+                    }
+                },
+                { rootMargin: '200px 0px' },
+            );
+            pdfObserver.observe(frame);
+        }
+    }
+</script>
